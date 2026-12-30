@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tags on </title>
+    <link>http://localhost:41819/tags/</link>
+    <description></description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:41819/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Web</title>
+      <link>http://localhost:41819/tags/web/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:41819/tags/web/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Sql-Injection</title>
+      <link>http://localhost:41819/tags/sql-injection/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:41819/tags/sql-injection/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Privilege-Escalation</title>
+      <link>http://localhost:41819/tags/privilege-escalation/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:41819/tags/privilege-escalation/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Linux</title>
+      <link>http://localhost:41819/tags/linux/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:41819/tags/linux/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Ctf</title>
+      <link>http://localhost:41819/tags/ctf/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:41819/tags/ctf/</guid>
+      <description></description>
+    </item>
+  </channel>
+</rss>

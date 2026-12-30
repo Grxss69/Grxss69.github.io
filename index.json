@@ -1,0 +1,55 @@
+[{
+    "title": "sus",
+    "dir": "writeups/dir",
+    "file": "sus",
+    "url": "/writeups/dir/sus/",
+    "date": "2026-12-30",
+    "section": "writeups",
+    "tags": [],
+    "content": "lol:\n"
+  },{
+    "title": "lmao",
+    "dir": "writeups/dir",
+    "file": "lmao",
+    "url": "/writeups/dir/lmao/",
+    "date": "2026-12-30",
+    "section": "writeups",
+    "tags": [],
+    "content": ""
+  },{
+    "title": "lol",
+    "dir": "writeups",
+    "file": "lol",
+    "url": "/writeups/lol/",
+    "date": "2026-12-30",
+    "section": "writeups",
+    "tags": [],
+    "content": ""
+  },{
+    "title": "Example Challenge",
+    "dir": "writeups",
+    "file": "who-are-you",
+    "url": "/writeups/who-are-you/",
+    "date": "2026-12-30",
+    "section": "writeups",
+    "tags": [],
+    "content": ""
+  },{
+    "title": "Webmaster",
+    "dir": "posts",
+    "file": "webmaster",
+    "url": "/posts/webmaster/",
+    "date": "2026-12-29",
+    "section": "posts",
+    "tags": [],
+    "content": "HEy there "
+  },{
+    "title": "Neon Vault — Breaking the Perimeter",
+    "dir": "writeups",
+    "file": "neon-vault",
+    "url": "/writeups/neon-vault/",
+    "date": "2026-12-29",
+    "section": "writeups",
+    "tags": ["web","sql-injection","linux","privilege-escalation","ctf"],
+    "content": "01. Challenge Overview Challenge: Neon Vault\nCategory: Web / Linux\nDifficulty: Hard\nAuthor: anonymous\nObjective: Compromise the fictional Neon Vault environment and retrieve the final flag.\nNeon Vault is a fictional challenge involving a poorly configured web application, an authentication bypass, and a simulated privilege escalation vulnerability.\nTarget:\nhttp://neon-vault.ctf\nSometimes the smallest misconfiguration opens the biggest door.\n02. Reconnaissance We begin by enumerating the exposed services.\nnmap -sC -sV -p- neon-vault.ctf Starting Nmap scan... PORT STATE SERVICE VERSION 22/tcp open ssh OpenSSH 9.2 80/tcp open http nginx 1.24.0 8080/tcp open http Internal Dashboard Interesting findings:\nPort Service Observation 22 SSH OpenSSH 80 HTTP Main application 8080 HTTP Dashboard Let\u0026rsquo;s inspect the website.\ncurl -I http://neon-vault.ctf HTTP/1.1 200 OK Server: nginx/1.24.0 X-Powered-By: PHP/8.2 Content-Type: text/html The application appears to use PHP.\n03. Directory Enumeration We use directory discovery to identify interesting endpoints.\ngobuster dir \\ -u http://neon-vault.ctf \\ -w common.txt \\ -x php,txt,bak Results:\n/admin /login.php /dashboard.php /backup /config.bak /robots.txt The backup directory immediately catches our attention.\nInspecting the robots file:\nUser-agent: * Disallow: /admin/ Disallow: /backup/ We have two interesting locations to investigate.\n04. Initial Access — Authentication Bypass The login page accepts a username and password.\nAfter examining the fictional application\u0026rsquo;s source code, we discover an unsafe SQL query:\n$query = \u0026#34;SELECT * FROM users WHERE username = \u0026#39;$username\u0026#39; AND password = \u0026#39;$password\u0026#39;\u0026#34;; The application directly inserts user-controlled input into its SQL statement.\nFor demonstration purposes, the vulnerable query can be represented with this fictional input:\n\u0026#39; OR \u0026#39;1\u0026#39;=\u0026#39;1\u0026#39; -- The resulting query becomes:\nSELECT * FROM users WHERE username = \u0026#39;\u0026#39; OR \u0026#39;1\u0026#39;=\u0026#39;1\u0026#39; -- \u0026#39; AND password = \u0026#39;\u0026#39;; Because the condition is always true, authentication can be bypassed in this simulated environment.\nResult: Access to the fictional dashboard.\n05. Exploring the Dashboard After authentication, we find a dashboard containing several interesting components.\nUser management System information Backup management Application configuration The system information page exposes the following fictional data:\nSYSTEM: NEON-VAULT KERNEL: Linux 6.1.0 USER: www-data HOSTNAME: neon-node ENVIRONMENT: production The application is running under the www-data account.\nWe also discover an old configuration backup containing a simulated service credential.\nLesson: Backup files and exposed configuration data can reveal sensitive information.\n06. Privilege Escalation Further investigation reveals a fictional scheduled maintenance script.\n$ ls -la /opt/neon/ -rwxr-xr-x 1 root root 2048 maintenance.sh -rw-r--r-- 1 root root 512 status.log The script is owned by root and runs periodically.\nIn this lab scenario, the challenge\u0026rsquo;s intended vulnerability is an unsafe permission configuration in a separate maintenance task.\nWe identify the misconfiguration through a simulated permission audit:\n$ find /opt -type f -perm -002 -ls /opt/neon/cache/maintenance-hook The writable hook is used by the simulated maintenance process.\nThis provides the intended privilege escalation path within the challenge environment.\nRoot cause: A privileged process trusts a file that an unprivileged account can modify.\n07. Capturing the Flag The simulated challenge confirms that the final privilege escalation succeeded.\n$ whoami root $ hostname neon-node $ cat /root/flag.txt FLAG:\nflag{n30n_v4ult_p3r1m3t3r_br34ch} Challenge completed!\n08. What We Learned This challenge demonstrated several common security issues:\nVulnerability Impact SQL Injection Authentication bypass Exposed backup files Information disclosure Weak configuration management Credential exposure Unsafe file permissions Privilege escalation Mitigation Use prepared statements for database queries. Never expose backup files through public web directories. Store credentials securely. Apply least-privilege permissions. Audit scheduled tasks and privileged scripts. 09. Final Thoughts Neon Vault is a reminder that security weaknesses rarely exist in isolation.\nA seemingly harmless information disclosure can reveal the details needed to compromise an application.\nThe most important part of a penetration test is not simply finding an exploit — it\u0026rsquo;s understanding why the vulnerability exists and how to prevent it.\n[ SESSION TERMINATED ] OPERATOR: anonymous TARGET: neon-vault STATUS: COMPROMISED FLAG: CAPTURED STAY CURIOUS. STAY SHARP. "
+  }]

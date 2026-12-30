@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=41819&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080c0a">
+<meta name="description" content="A fictional CTF challenge involving reconnaissance, SQL injection, authentication bypass, and privilege escalation.">
+<title>Neon Vault — Breaking the Perimeter // ARCHIVE</title>
+
+
+<link rel="stylesheet" href="/css/main.min.ae131fbd44dc66e186d46f13faf296b2f8e0110104c806175dffd9bc3d3f79a1.css" integrity="sha256-rhMfvUTcZuGG1G8T&#43;vKWsvjgEQEEyAYXXf/ZvD0/eaE=">
+
+</head>
+<body class="os-body">
+  <script>
+
+(() => {
+  
+  try { const saved = localStorage.getItem('palette'); if (saved) document.documentElement.dataset.palette = saved === 'amber' ? 'violet' : saved; } catch (_) {}
+  try {
+    if (localStorage.getItem('booted')) return;
+    localStorage.setItem('booted', '1');
+  } catch (_) { return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const screen = document.createElement('div');
+  screen.className = 'boot-screen';
+  screen.setAttribute('aria-hidden', 'true');
+  const log = document.createElement('pre');
+  screen.append(log);
+  document.body.append(screen);
+
+  const lines = [
+    'ARCHIVE BIOS v1.0',
+    '',
+    '[  OK  ] Mounting /writeups',
+    '[  OK  ] Loading search index',
+    '[  OK  ] Recovering deleted thoughts',
+    '[  OK  ] Starting window manager',
+    '[  OK  ] Raising firewall',
+    "[FAILED] Locating the manual nobody read",
+    '[ WARN ] Unknown visitor detected',
+    '[ WARN ] Visitor appears curious',
+    '',
+    'Trust nothing. Read everything.',
+    'Hello, stranger.'
+  ];
+  let next = 0, timer;
+  const done = () => {
+    clearTimeout(timer);
+    removeEventListener('keydown', block, true);
+    screen.classList.add('is-done');
+    setTimeout(() => screen.remove(), 400);
+  };
+  
+  const block = event => event.stopPropagation();
+  const step = () => {
+    if (next === lines.length) { timer = setTimeout(done, 700); return; }
+    log.textContent += `${lines[next++]}\n`;
+    timer = setTimeout(step, 150);
+  };
+  addEventListener('keydown', block, true);
+  step();
+})();
+</script>
+
+  <div class="os-shell">
+    <header class="menubar">
+      <a class="os-brand" href="/"><span>ARCHIVE</span></a>
+      <span class="menubar-divider"></span>
+      <span class="menubar-app">NEON VAULT — BREAKING THE PERIMETER</span>
+      <div class="menubar-right">
+        <span class="online-indicator"><i></i> CONNECTED</span>
+        <span class="menubar-clock" data-live-clock>--:--:--</span>
+        <button class="icon-button" type="button" data-search-open aria-label="Search" title="Search (Ctrl K)">⌕</button>
+      </div>
+    </header>
+
+    <button class="dock-toggle" type="button" aria-controls="app-dock" aria-expanded="false" aria-label="Show applications">›</button>
+    <aside id="app-dock" class="dock" aria-label="Applications">
+      <a class="dock-app" href="/" title="Home"><span>⌂</span><small>HOME</small></a>
+      
+      
+      <a class="dock-app" href="/writeups/" title="Archives"><span>▤</span><small>FILES</small></a>
+      <button class="dock-app" type="button" data-search-open title="Search"><span>⌕</span><small>SEARCH</small></button>
+      <button class="dock-app" type="button" data-terminal-open title="Terminal (Ctrl + `)"><span>›_</span><small>TERMINAL</small></button>
+      
+      <span class="dock-spacer"></span>
+      <span class="dock-note">PUBLIC<br>INDEX</span>
+    </aside>
+
+    <div class="desktop">
+      <nav class="desk-icons" aria-label="Desktop">
+        <a class="desk-icon" data-icon="writeups" href="/writeups/" draggable="false"><b>▤</b>writeups</a>
+        
+        <button class="desk-icon" data-icon="terminal" type="button"><b>&gt;_</b>terminal</button>
+      </nav>
+      <div class="desktop-label"><span>SECURE WORKSTATION</span><span>SESSION: LOCAL / ENCRYPTED</span></div>
+      <section class="app-window" id="main-window">
+        <div class="window-titlebar" data-window-drag>
+          <div class="window-caption"><span class="window-file-icon">▣</span>neon-vault — ARCHIVE editor</div>
+          <span class="window-state">● LOCAL</span>
+          <div class="window-controls">
+            <button class="window-control minimize" type="button" data-win="minimize" aria-label="Minimize window"></button>
+            <button class="window-control maximize" type="button" data-win="maximize" aria-label="Maximize window"></button>
+            <button class="window-control close" type="button" data-win="close" aria-label="Close window"></button>
+          </div>
+        </div>
+        <main id="main" class="window-content" tabindex="-1"><nav class="breadcrumbs" aria-label="Breadcrumb">
+  <a href="/">/</a> <span>&gt;</span> <a href="/writeups/">writeups</a> <span>&gt;</span> <b aria-current="page">neon-vault.md</b>
+</nav>
+
+<article class="document">
+  <div class="document-toolbar"><a href="/writeups/">← BACK TO FILE SYSTEM</a><span>DOCUMENT VIEWER / MARKDOWN</span><span>READ ONLY</span></div>
+  <header class="document-header">
+    <div class="terminal-eyebrow">FIELD REPORT // 2026.12.29</div>
+    <h1>Neon Vault — Breaking the Perimeter</h1>
+    <p class="document-description">A fictional CTF challenge involving reconnaissance, SQL injection, authentication bypass, and privilege escalation.</p>
+    <div class="document-tags"><span>NØDE LABS</span><span>LEVEL: HARD</span><a href="/tags/web/">#web</a><a href="/tags/sql-injection/">#sql-injection</a><a href="/tags/linux/">#linux</a><a href="/tags/privilege-escalation/">#privilege-escalation</a><a href="/tags/ctf/">#ctf</a></div>
+  </header>
+  <div class="document-meta"><span><small>CREATED</small>29 JAN 2026</span><span><small>EST. READ</small>3 MIN</span><span><small>WORDS</small>628</span><span><small>FORMAT</small>MARKDOWN</span></div>
+  <div class="document-content"><h1 id="01-challenge-overview">01. Challenge Overview</h1>
+<p><strong>Challenge:</strong> Neon Vault</p>
+<p><strong>Category:</strong> Web / Linux</p>
+<p><strong>Difficulty:</strong> Hard</p>
+<p><strong>Author:</strong> anonymous</p>
+<p><strong>Objective:</strong> Compromise the fictional Neon Vault environment and retrieve the final flag.</p>
+<p>Neon Vault is a fictional challenge involving a poorly configured web application, an authentication bypass, and a simulated privilege escalation vulnerability.</p>
+<p>Target:</p>
+<p><code>http://neon-vault.ctf</code></p>
+<blockquote>
+<p>Sometimes the smallest misconfiguration opens the biggest door.</p>
+</blockquote>
+<hr>
+<h1 id="02-reconnaissance">02. Reconnaissance</h1>
+<p>We begin by enumerating the exposed services.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>nmap -sC -sV -p- neon-vault.ctf
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>Starting Nmap scan...
+</span></span><span style="display:flex"><span>PORT     STATE SERVICE VERSION
+</span></span><span style="display:flex"><span>22/tcp   open  ssh     OpenSSH 9.2
+</span></span><span style="display:flex"><span>80/tcp   open  http    nginx 1.24.0
+</span></span><span style="display:flex"><span>8080/tcp open  http    Internal Dashboard
+</span></span></code></pre></div><p>Interesting findings:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Port</th>
+					<th>Service</th>
+					<th>Observation</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>22</td>
+					<td>SSH</td>
+					<td>OpenSSH</td>
+			</tr>
+			<tr>
+					<td>80</td>
+					<td>HTTP</td>
+					<td>Main application</td>
+			</tr>
+			<tr>
+					<td>8080</td>
+					<td>HTTP</td>
+					<td>Dashboard</td>
+			</tr>
+	</tbody>
+</table>
+<p>Let&rsquo;s inspect the website.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>curl -I http://neon-vault.ctf
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>HTTP/1.1 <span style="color:#ae81ff">200</span> OK
+</span></span><span style="display:flex"><span>Server: nginx/1.24.0
+</span></span><span style="display:flex"><span>X-Powered-By: PHP/8.2
+</span></span><span style="display:flex"><span>Content-Type: text/html
+</span></span></code></pre></div><p>The application appears to use PHP.</p>
+<hr>
+<h1 id="03-directory-enumeration">03. Directory Enumeration</h1>
+<p>We use directory discovery to identify interesting endpoints.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>gobuster dir <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  -u http://neon-vault.ctf <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  -w common.txt <span style="color:#ae81ff">\
+</span></span></span><span style="display:flex"><span>  -x php,txt,bak
+</span></span></code></pre></div><p>Results:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>/admin
+</span></span><span style="display:flex"><span>/login.php
+</span></span><span style="display:flex"><span>/dashboard.php
+</span></span><span style="display:flex"><span>/backup
+</span></span><span style="display:flex"><span>/config.bak
+</span></span><span style="display:flex"><span>/robots.txt
+</span></span></code></pre></div><p>The backup directory immediately catches our attention.</p>
+<p>Inspecting the robots file:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>User-agent: *
+</span></span><span style="display:flex"><span>Disallow: /admin/
+</span></span><span style="display:flex"><span>Disallow: /backup/
+</span></span></code></pre></div><p>We have two interesting locations to investigate.</p>
+<hr>
+<h1 id="04-initial-access--authentication-bypass">04. Initial Access — Authentication Bypass</h1>
+<p>The login page accepts a username and password.</p>
+<p>After examining the fictional application&rsquo;s source code, we discover an unsafe SQL query:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-php" data-lang="php"><span style="display:flex"><span>$query <span style="color:#f92672">=</span> <span style="color:#e6db74">&#34;SELECT * FROM users
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">          WHERE username = &#39;</span><span style="color:#e6db74">$username</span><span style="color:#e6db74">&#39;
+</span></span></span><span style="display:flex"><span><span style="color:#e6db74">          AND password = &#39;</span><span style="color:#e6db74">$password</span><span style="color:#e6db74">&#39;&#34;</span>;
+</span></span></code></pre></div><p>The application directly inserts user-controlled input into its SQL statement.</p>
+<p>For demonstration purposes, the vulnerable query can be represented with this fictional input:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sql" data-lang="sql"><span style="display:flex"><span><span style="color:#e6db74">&#39; OR &#39;</span><span style="color:#ae81ff">1</span><span style="color:#e6db74">&#39;=&#39;</span><span style="color:#ae81ff">1</span><span style="color:#e6db74">&#39; -- 
+</span></span></span></code></pre></div><p>The resulting query becomes:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-sql" data-lang="sql"><span style="display:flex"><span><span style="color:#66d9ef">SELECT</span> <span style="color:#f92672">*</span> <span style="color:#66d9ef">FROM</span> users
+</span></span><span style="display:flex"><span><span style="color:#66d9ef">WHERE</span> username <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span> <span style="color:#66d9ef">OR</span> <span style="color:#e6db74">&#39;1&#39;</span><span style="color:#f92672">=</span><span style="color:#e6db74">&#39;1&#39;</span> <span style="color:#75715e">-- &#39;
+</span></span></span><span style="display:flex"><span><span style="color:#66d9ef">AND</span> password <span style="color:#f92672">=</span> <span style="color:#e6db74">&#39;&#39;</span>;
+</span></span></code></pre></div><p>Because the condition is always true, authentication can be bypassed in this simulated environment.</p>
+<p><strong>Result:</strong> Access to the fictional dashboard.</p>
+<hr>
+<h1 id="05-exploring-the-dashboard">05. Exploring the Dashboard</h1>
+<p>After authentication, we find a dashboard containing several interesting components.</p>
+<ul>
+<li>User management</li>
+<li>System information</li>
+<li>Backup management</li>
+<li>Application configuration</li>
+</ul>
+<p>The system information page exposes the following fictional data:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>SYSTEM: NEON-VAULT
+</span></span><span style="display:flex"><span>KERNEL: Linux 6.1.0
+</span></span><span style="display:flex"><span>USER: www-data
+</span></span><span style="display:flex"><span>HOSTNAME: neon-node
+</span></span><span style="display:flex"><span>ENVIRONMENT: production
+</span></span></code></pre></div><p>The application is running under the <code>www-data</code> account.</p>
+<p>We also discover an old configuration backup containing a simulated service credential.</p>
+<p><strong>Lesson:</strong> Backup files and exposed configuration data can reveal sensitive information.</p>
+<hr>
+<h1 id="06-privilege-escalation">06. Privilege Escalation</h1>
+<p>Further investigation reveals a fictional scheduled maintenance script.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$ ls -la /opt/neon/
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>-rwxr-xr-x <span style="color:#ae81ff">1</span> root root <span style="color:#ae81ff">2048</span> maintenance.sh
+</span></span><span style="display:flex"><span>-rw-r--r-- <span style="color:#ae81ff">1</span> root root  <span style="color:#ae81ff">512</span> status.log
+</span></span></code></pre></div><p>The script is owned by root and runs periodically.</p>
+<p>In this lab scenario, the challenge&rsquo;s intended vulnerability is an unsafe permission configuration in a separate maintenance task.</p>
+<p>We identify the misconfiguration through a simulated permission audit:</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$ find /opt -type f -perm -002 -ls
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>/opt/neon/cache/maintenance-hook
+</span></span></code></pre></div><p>The writable hook is used by the simulated maintenance process.</p>
+<p>This provides the intended privilege escalation path within the challenge environment.</p>
+<p><strong>Root cause:</strong> A privileged process trusts a file that an unprivileged account can modify.</p>
+<hr>
+<h1 id="07-capturing-the-flag">07. Capturing the Flag</h1>
+<p>The simulated challenge confirms that the final privilege escalation succeeded.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-bash" data-lang="bash"><span style="display:flex"><span>$ whoami
+</span></span><span style="display:flex"><span>root
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ hostname
+</span></span><span style="display:flex"><span>neon-node
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>$ cat /root/flag.txt
+</span></span></code></pre></div><p><strong>FLAG:</strong></p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>flag{n30n_v4ult_p3r1m3t3r_br34ch}
+</span></span></code></pre></div><p>Challenge completed!</p>
+<hr>
+<h1 id="08-what-we-learned">08. What We Learned</h1>
+<p>This challenge demonstrated several common security issues:</p>
+<table>
+	<thead>
+			<tr>
+					<th>Vulnerability</th>
+					<th>Impact</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>SQL Injection</td>
+					<td>Authentication bypass</td>
+			</tr>
+			<tr>
+					<td>Exposed backup files</td>
+					<td>Information disclosure</td>
+			</tr>
+			<tr>
+					<td>Weak configuration management</td>
+					<td>Credential exposure</td>
+			</tr>
+			<tr>
+					<td>Unsafe file permissions</td>
+					<td>Privilege escalation</td>
+			</tr>
+	</tbody>
+</table>
+<h2 id="mitigation">Mitigation</h2>
+<ol>
+<li>Use prepared statements for database queries.</li>
+<li>Never expose backup files through public web directories.</li>
+<li>Store credentials securely.</li>
+<li>Apply least-privilege permissions.</li>
+<li>Audit scheduled tasks and privileged scripts.</li>
+</ol>
+<hr>
+<h1 id="09-final-thoughts">09. Final Thoughts</h1>
+<p>Neon Vault is a reminder that security weaknesses rarely exist in isolation.</p>
+<p>A seemingly harmless information disclosure can reveal the details needed to compromise an application.</p>
+<p>The most important part of a penetration test is not simply finding an exploit — it&rsquo;s understanding why the vulnerability exists and how to prevent it.</p>
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none"><code class="language-text" data-lang="text"><span style="display:flex"><span>[ SESSION TERMINATED ]
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>OPERATOR: anonymous
+</span></span><span style="display:flex"><span>TARGET: neon-vault
+</span></span><span style="display:flex"><span>STATUS: COMPROMISED
+</span></span><span style="display:flex"><span>FLAG: CAPTURED
+</span></span><span style="display:flex"><span>
+</span></span><span style="display:flex"><span>STAY CURIOUS.
+</span></span><span style="display:flex"><span>STAY SHARP.
+</span></span></code></pre></div></div>
+  <nav class="document-nav"><a href="/writeups/who-are-you/">NEXT →<br><b>Example Challenge</b></a></nav>
+</article>
+</main>
+        <div class="window-statusbar"><span><i></i> READY</span><span>PAGE / WRITEUPS</span><span>UTF-8</span></div>
+      </section>
+    </div>
+
+    <footer class="taskbar">
+      <a class="taskbar-start" href="/"><b>ARCHIVE</b></a>
+      <span class="taskbar-separator"></span>
+      <button class="taskbar-window is-active" type="button" data-window-restore><span>▣</span> Neon Vault — Breaking the Perimeter</button>
+      <button class="taskbar-window" type="button" data-terminal-task hidden><span>›_</span> terminal</button>
+      <span class="taskbar-fill"></span>
+      <span class="taskbar-status"><i></i> FIREWALL ACTIVE</span>
+      <span class="taskbar-clock" data-live-clock>--:--</span>
+    </footer>
+  </div>
+
+  <dialog class="search-dialog" id="search-dialog" data-index-url="/index.json">
+    <div class="search-panel">
+      <div class="search-heading"><span>⌕ SYSTEM SEARCH</span><button type="button" data-search-close aria-label="Close search">×</button></div>
+      <input id="site-search" type="search" placeholder="Search files, commands, topics..." autocomplete="off">
+      <div class="search-hint">TYPE TO SEARCH <kbd>↑</kbd><kbd>↓</kbd> TO NAVIGATE <kbd>ENTER</kbd> TO OPEN <kbd>ESC</kbd> TO CLOSE</div>
+      <div id="search-results" class="search-results"><p class="search-empty">INDEX READY — START TYPING</p></div>
+    </div>
+  </dialog>
+
+  <section class="app-window term-window" id="terminal-window" role="dialog" aria-label="Terminal" data-index-url="/index.json" hidden>
+    <div class="window-titlebar">
+      <div class="window-caption"><span class="window-file-icon">›_</span> terminal — local session</div>
+      <span class="window-state">● LOCAL</span>
+      <div class="window-controls">
+        <button class="window-control minimize" type="button" data-win="minimize" aria-label="Minimize terminal"></button>
+        <button class="window-control maximize" type="button" data-win="maximize" aria-label="Maximize terminal" aria-pressed="false"></button>
+        <button class="window-control close" type="button" data-win="close" aria-label="Close terminal"></button>
+      </div>
+    </div>
+      <div class="terminal-screen" id="terminal-output" role="log" aria-live="polite">
+        <pre class="terminal-line terminal-system">Oh. You found the terminal.
+Most visitors just scroll. You went poking around.
+
+Try 'ls' to look around, 'help' if you're lost,
+or 'exit' if you were never here.</pre>
+      </div>
+      <form class="terminal-form" id="terminal-form" autocomplete="off">
+        <label class="terminal-prompt" for="terminal-input">guest@unlisted:/$</label>
+        <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal command">
+      </form>
+      <div class="terminal-footer"><span>READ-ONLY SESSION</span><span><kbd>↑</kbd><kbd>↓</kbd> HISTORY <kbd>TAB</kbd> COMPLETE <kbd>CTRL + `</kbd> TOGGLE</span></div>
+  </section>
+
+  <div class="window-restore-toast" id="restore-toast" hidden><span>WINDOW MINIMIZED</span><button type="button" data-window-restore>RESTORE ↗</button></div>
+  
+  <script src="/js/main.min.2373bf271c4f1f0d78416d00eb60eb0c07d5241e731468bc419e8d0d99f32556.js" defer integrity="sha256-I3O/JxxPHw14QW0A62DrDAfVJB5zFGi8QZ6NDZnzJVY="></script>
+</body>
+</html>

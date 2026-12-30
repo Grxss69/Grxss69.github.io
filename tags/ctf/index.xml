@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Ctf on </title>
+    <link>http://localhost:41819/tags/ctf/</link>
+    <description></description>
+    <language>en-us</language>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <atom:link href="http://localhost:41819/tags/ctf/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Neon Vault — Breaking the Perimeter</title>
+      <link>http://localhost:41819/writeups/neon-vault/</link>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 +0000</pubDate>
+      <guid>http://localhost:41819/writeups/neon-vault/</guid>
+      <description>&lt;h1 id=&#34;01-challenge-overview&#34;&gt;01. Challenge Overview&lt;/h1&gt;&#xA;&lt;p&gt;&lt;strong&gt;Challenge:&lt;/strong&gt; Neon Vault&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Category:&lt;/strong&gt; Web / Linux&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Difficulty:&lt;/strong&gt; Hard&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Author:&lt;/strong&gt; anonymous&lt;/p&gt;&#xA;&lt;p&gt;&lt;strong&gt;Objective:&lt;/strong&gt; Compromise the fictional Neon Vault environment and retrieve the final flag.&lt;/p&gt;&#xA;&lt;p&gt;Neon Vault is a fictional challenge involving a poorly configured web application, an authentication bypass, and a simulated privilege escalation vulnerability.&lt;/p&gt;&#xA;&lt;p&gt;Target:&lt;/p&gt;&#xA;&lt;p&gt;&lt;code&gt;http://neon-vault.ctf&lt;/code&gt;&lt;/p&gt;&#xA;&lt;blockquote&gt;&#xA;&lt;p&gt;Sometimes the smallest misconfiguration opens the biggest door.&lt;/p&gt;&#xA;&lt;/blockquote&gt;&#xA;&lt;hr&gt;&#xA;&lt;h1 id=&#34;02-reconnaissance&#34;&gt;02. Reconnaissance&lt;/h1&gt;&#xA;&lt;p&gt;We begin by enumerating the exposed services.&lt;/p&gt;&#xA;&lt;div class=&#34;highlight&#34;&gt;&lt;pre tabindex=&#34;0&#34; style=&#34;color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none&#34;&gt;&lt;code class=&#34;language-bash&#34; data-lang=&#34;bash&#34;&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;nmap -sC -sV -p- neon-vault.ctf&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;Starting Nmap scan...&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;PORT     STATE SERVICE VERSION&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;22/tcp   open  ssh     OpenSSH 9.2&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;80/tcp   open  http    nginx 1.24.0&#xA;&lt;/span&gt;&lt;/span&gt;&lt;span style=&#34;display:flex&#34;&gt;&lt;span&gt;8080/tcp open  http    Internal Dashboard&#xA;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Interesting findings:&lt;/p&gt;</description>
+    </item>
+  </channel>
+</rss>

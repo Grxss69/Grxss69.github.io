@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en-us">
+<head><script src="/livereload.js?mindelay=10&amp;v=2&amp;port=41819&amp;path=livereload" data-no-instant defer></script><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080c0a">
+<meta name="description" content="CTF writeups, security research, and technical notes.">
+<title>ARCHIVE</title>
+
+
+<link rel="stylesheet" href="/css/main.min.ae131fbd44dc66e186d46f13faf296b2f8e0110104c806175dffd9bc3d3f79a1.css" integrity="sha256-rhMfvUTcZuGG1G8T&#43;vKWsvjgEQEEyAYXXf/ZvD0/eaE=">
+<link rel="alternate" type="application/rss&#43;xml" href="/index.xml">
+	<meta name="generator" content="Hugo 0.173.2">
+</head>
+<body class="os-body">
+  <script>
+
+(() => {
+  
+  try { const saved = localStorage.getItem('palette'); if (saved) document.documentElement.dataset.palette = saved === 'amber' ? 'violet' : saved; } catch (_) {}
+  try {
+    if (localStorage.getItem('booted')) return;
+    localStorage.setItem('booted', '1');
+  } catch (_) { return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const screen = document.createElement('div');
+  screen.className = 'boot-screen';
+  screen.setAttribute('aria-hidden', 'true');
+  const log = document.createElement('pre');
+  screen.append(log);
+  document.body.append(screen);
+
+  const lines = [
+    'ARCHIVE BIOS v1.0',
+    '',
+    '[  OK  ] Mounting /writeups',
+    '[  OK  ] Loading search index',
+    '[  OK  ] Recovering deleted thoughts',
+    '[  OK  ] Starting window manager',
+    '[  OK  ] Raising firewall',
+    "[FAILED] Locating the manual nobody read",
+    '[ WARN ] Unknown visitor detected',
+    '[ WARN ] Visitor appears curious',
+    '',
+    'Trust nothing. Read everything.',
+    'Hello, stranger.'
+  ];
+  let next = 0, timer;
+  const done = () => {
+    clearTimeout(timer);
+    removeEventListener('keydown', block, true);
+    screen.classList.add('is-done');
+    setTimeout(() => screen.remove(), 400);
+  };
+  
+  const block = event => event.stopPropagation();
+  const step = () => {
+    if (next === lines.length) { timer = setTimeout(done, 700); return; }
+    log.textContent += `${lines[next++]}\n`;
+    timer = setTimeout(step, 150);
+  };
+  addEventListener('keydown', block, true);
+  step();
+})();
+</script>
+
+  <div class="os-shell">
+    <header class="menubar">
+      <a class="os-brand" href="/"><span>ARCHIVE</span></a>
+      <span class="menubar-divider"></span>
+      <span class="menubar-app">HELLO STRANGER</span>
+      <div class="menubar-right">
+        <span class="online-indicator"><i></i> CONNECTED</span>
+        <span class="menubar-clock" data-live-clock>--:--:--</span>
+        <button class="icon-button" type="button" data-search-open aria-label="Search" title="Search (Ctrl K)">⌕</button>
+      </div>
+    </header>
+
+    <button class="dock-toggle" type="button" aria-controls="app-dock" aria-expanded="false" aria-label="Show applications">›</button>
+    <aside id="app-dock" class="dock" aria-label="Applications">
+      <a class="dock-app" href="/" title="Home"><span>⌂</span><small>HOME</small></a>
+      
+      
+      <a class="dock-app" href="/writeups/" title="Archives"><span>▤</span><small>FILES</small></a>
+      <button class="dock-app" type="button" data-search-open title="Search"><span>⌕</span><small>SEARCH</small></button>
+      <button class="dock-app" type="button" data-terminal-open title="Terminal (Ctrl + `)"><span>›_</span><small>TERMINAL</small></button>
+      
+      <span class="dock-spacer"></span>
+      <span class="dock-note">PUBLIC<br>INDEX</span>
+    </aside>
+
+    <div class="desktop">
+      <nav class="desk-icons" aria-label="Desktop">
+        <a class="desk-icon" data-icon="writeups" href="/writeups/" draggable="false"><b>▤</b>writeups</a>
+        
+        <button class="desk-icon" data-icon="terminal" type="button"><b>&gt;_</b>terminal</button>
+      </nav>
+      <div class="desktop-label"><span>SECURE WORKSTATION</span><span>SESSION: LOCAL / ENCRYPTED</span></div>
+      <section class="app-window is-home" id="main-window">
+        <div class="window-titlebar" data-window-drag>
+          <div class="window-caption"><span class="window-file-icon">▣</span>root — dashboard</div>
+          <span class="window-state">● LOCAL</span>
+          <div class="window-controls">
+            <button class="window-control minimize" type="button" data-win="minimize" aria-label="Minimize window"></button>
+            <button class="window-control maximize" type="button" data-win="maximize" aria-label="Maximize window"></button>
+            <button class="window-control close" type="button" data-win="close" aria-label="Close window"></button>
+          </div>
+        </div>
+        <main id="main" class="window-content" tabindex="-1">
+<div class="dashboard">
+  <div class="welcome-row">
+    <div><div class="terminal-eyebrow"><span class="pulse-dot"></span> SYSTEM BOOT COMPLETE // WELCOME BACK</div>
+      <h1>Hello <em>Stranger</em><span class="title-cursor">_</span></h1>
+      <p class="dashboard-subtitle">A live archive of security research, CTF operations, and technical field notes.</p>
+    </div>
+  </div>
+
+  <div class="dashboard-grid">
+    <a class="app-tile app-tile-primary" href="/writeups/">
+      <span class="tile-top"><span>APPLICATION / 01</span><span class="tile-arrow">↗</span></span>
+      <span class="tile-icon">▤</span><strong>FILE ARCHIVE</strong><small>Browse writeups and operation logs</small>
+      <span class="tile-bottom"><b>6</b> DOCUMENTS INDEXED</span>
+    </a>
+    <button class="app-tile" type="button" data-search-open>
+      <span class="tile-top"><span>APPLICATION / 02</span><span class="tile-arrow">↗</span></span>
+      <span class="tile-icon">⌕</span><strong>GLOBAL SEARCH</strong><small>Search titles, tags, and contents</small>
+      <span class="tile-bottom">PRESS <b>CTRL + K</b> TO LAUNCH</span>
+    </button>
+    <button class="app-tile" type="button" data-terminal-open>
+      <span class="tile-top"><span>APPLICATION / 03</span><span class="tile-arrow">↗</span></span>
+      <span class="tile-icon">›_</span><strong>TERMINAL</strong><small>Query the archive from the prompt</small>
+      <span class="tile-bottom">PRESS <b>CTRL + `</b> TO LAUNCH</span>
+    </button>
+    <a class="app-tile" href="/index.xml">
+      <span class="tile-top"><span>SERVICE / 04</span><span class="tile-arrow">↗</span></span>
+      <span class="tile-icon">⌁</span><strong>DATA FEED</strong><small>Subscribe to the latest entries</small>
+      <span class="tile-bottom">RSS / XML STREAM</span>
+    </a>
+  </div>
+
+  <section class="recent-files">
+    <div class="panel-heading"><div><span class="panel-index">/ VAR / LOG</span><h2>Recent <em>documents</em></h2></div><span class="panel-meta">SORTED BY MODIFIED ↓</span></div>
+    <div class="file-table">
+      <div class="file-row file-header"><span>NAME</span><span>TYPE</span><span>UPDATED</span><span>DIFFICULTY</span></div>
+      
+      
+      
+        <a class="file-row" href="/writeups/dir/sus/"><span class="file-name"><i>▧</i>sus</span><span class="file-type">WRITEUPS</span><span>2026-12-30</span><span class="level level-">—</span></a>
+      
+        <a class="file-row" href="/writeups/dir/lmao/"><span class="file-name"><i>▧</i>lmao</span><span class="file-type">WRITEUPS</span><span>2026-12-30</span><span class="level level-">—</span></a>
+      
+        <a class="file-row" href="/writeups/lol/"><span class="file-name"><i>▧</i>lol</span><span class="file-type">WRITEUPS</span><span>2026-12-30</span><span class="level level-easy">EASY</span></a>
+      
+        <a class="file-row" href="/writeups/who-are-you/"><span class="file-name"><i>▧</i>Example Challenge</span><span class="file-type">WRITEUPS</span><span>2026-12-30</span><span class="level level-">—</span></a>
+      
+        <a class="file-row" href="/writeups/neon-vault/"><span class="file-name"><i>▧</i>Neon Vault — Breaking the Perimeter</span><span class="file-type">WRITEUPS</span><span>2026-12-29</span><span class="level level-hard">HARD</span></a>
+      
+    </div>
+  </section>
+  <div class="dashboard-footer"><span>“THE QUIET ONES ARE OFTEN THE MOST DANGEROUS.”</span><span>© 2026 ARCHIVE // ALL SYSTEMS NOMINAL</span></div>
+</div>
+</main>
+        <div class="window-statusbar"><span><i></i> READY</span><span>ROOT DIRECTORY</span><span>UTF-8</span></div>
+      </section>
+    </div>
+
+    <footer class="taskbar">
+      <a class="taskbar-start" href="/"><b>ARCHIVE</b></a>
+      <span class="taskbar-separator"></span>
+      <button class="taskbar-window is-active" type="button" data-window-restore><span>▣</span> dashboard</button>
+      <button class="taskbar-window" type="button" data-terminal-task hidden><span>›_</span> terminal</button>
+      <span class="taskbar-fill"></span>
+      <span class="taskbar-status"><i></i> FIREWALL ACTIVE</span>
+      <span class="taskbar-clock" data-live-clock>--:--</span>
+    </footer>
+  </div>
+
+  <dialog class="search-dialog" id="search-dialog" data-index-url="/index.json">
+    <div class="search-panel">
+      <div class="search-heading"><span>⌕ SYSTEM SEARCH</span><button type="button" data-search-close aria-label="Close search">×</button></div>
+      <input id="site-search" type="search" placeholder="Search files, commands, topics..." autocomplete="off">
+      <div class="search-hint">TYPE TO SEARCH <kbd>↑</kbd><kbd>↓</kbd> TO NAVIGATE <kbd>ENTER</kbd> TO OPEN <kbd>ESC</kbd> TO CLOSE</div>
+      <div id="search-results" class="search-results"><p class="search-empty">INDEX READY — START TYPING</p></div>
+    </div>
+  </dialog>
+
+  <section class="app-window term-window" id="terminal-window" role="dialog" aria-label="Terminal" data-index-url="/index.json" hidden>
+    <div class="window-titlebar">
+      <div class="window-caption"><span class="window-file-icon">›_</span> terminal — local session</div>
+      <span class="window-state">● LOCAL</span>
+      <div class="window-controls">
+        <button class="window-control minimize" type="button" data-win="minimize" aria-label="Minimize terminal"></button>
+        <button class="window-control maximize" type="button" data-win="maximize" aria-label="Maximize terminal" aria-pressed="false"></button>
+        <button class="window-control close" type="button" data-win="close" aria-label="Close terminal"></button>
+      </div>
+    </div>
+      <div class="terminal-screen" id="terminal-output" role="log" aria-live="polite">
+        <pre class="terminal-line terminal-system">Oh. You found the terminal.
+Most visitors just scroll. You went poking around.
+
+Try 'ls' to look around, 'help' if you're lost,
+or 'exit' if you were never here.</pre>
+      </div>
+      <form class="terminal-form" id="terminal-form" autocomplete="off">
+        <label class="terminal-prompt" for="terminal-input">guest@unlisted:/$</label>
+        <input id="terminal-input" type="text" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Terminal command">
+      </form>
+      <div class="terminal-footer"><span>READ-ONLY SESSION</span><span><kbd>↑</kbd><kbd>↓</kbd> HISTORY <kbd>TAB</kbd> COMPLETE <kbd>CTRL + `</kbd> TOGGLE</span></div>
+  </section>
+
+  <div class="window-restore-toast" id="restore-toast" hidden><span>WINDOW MINIMIZED</span><button type="button" data-window-restore>RESTORE ↗</button></div>
+  
+  <script src="/js/main.min.2373bf271c4f1f0d78416d00eb60eb0c07d5241e731468bc419e8d0d99f32556.js" defer integrity="sha256-I3O/JxxPHw14QW0A62DrDAfVJB5zFGi8QZ6NDZnzJVY="></script>
+</body>
+</html>
